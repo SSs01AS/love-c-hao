@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你是我的关键词</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#000;overflow:hidden;height:100vh}
+        /* 弹窗卡片样式（对应图片彩色小窗口） */
+        .win{
+            position:absolute;
+            width:220px;height:90px;
+            border-radius:6px;
+            padding:6px;
+            box-shadow:0 2px 12px #0003;
+        }
+        .win-title{font-size:12px;color:#555;border-bottom:1px solid #ddd;padding-bottom:4px}
+        .win-text{margin-top:8px;font-size:15px;text-align:center}
+        /* 爱心多国文字样式 */
+        .love-text{
+            position:absolute;color:#ff88bb;font-size:18px;
+            opacity:0;transition:opacity 1s;
+        }
+    </style>
+</head>
+<body>
+<script>
+// ==========【自定义修改区：改这里的文案】==========
+// 弹窗里的暖心短句（和图片保持一致）
+const msgList = [
+"好好爱自己","别熬夜","我想你了","天冷了，多穿衣服",
+"多喝温水~","保持好心情","早点休息","每天都要元气满满",
+"期待下一次见面","今天过得开心嘛","顺顺利利","记得吃水果","梦想成真"
+]
+// 弹窗配色（图片里粉/绿/蓝/橙/米白）
+const colorList = ['#ffe8ed','#b2e8bc','#b0d8f5','#ffcd99','#f7f2d8','#e5ccf2']
+
+// 多国语言我爱你（拼成爱心）
+const loveWords = [
+"我爱你","I love you","Je t'aime","Ich liebe dich","Ti amo",
+"Seni seviyorum","Te amo","Aishiteru","Eu te amo","Kocham cię",
+"Ya te amo","Min rakastan sinua","Jeg elsker deg","Ek het jou lief"
+]
+// ==============================================
+
+let wins = []
+let timer = null
+// 第一阶段：随机弹窗铺满屏幕
+function createWin(){
+    const div = document.createElement('div')
+    div.className = 'win'
+    // 随机颜色+随机文案
+    div.style.background = colorList[Math.floor(Math.random()*colorList.length)]
+    const text = msgList[Math.floor(Math.random()*msgList.length)]
+    div.innerHTML = `<div class="win-title">温馨提示</div><div class="win-text">${text}</div>`
+    // 随机屏幕位置
+    div.style.left = Math.random()*(innerWidth-230)+'px'
+    div.style.top = Math.random()*(innerHeight-100)+'px'
+    document.body.appendChild(div)
+    wins.push(div)
+}
+// 1秒生成120个弹窗铺满全屏
+let num = 0
+timer = setInterval(()=>{
+    createWin()
+    num++
+    if(num>=120){
+        clearInterval(timer)
+        // 3秒后清空弹窗，切换爱心文字
+        setTimeout(()=>{
+            wins.forEach(el=>el.remove())
+            createHeartText()
+        },3000)
+    }
+},30)
+
+// 第二阶段：爱心坐标生成多国我爱你文字
+function createHeartText(){
+    const cx = innerWidth/2, cy = innerHeight/2-80
+    // 爱心数学公式点位
+    for(let t=0;t<Math.PI*2;t+=0.06){
+        const x = 160*(Math.pow(Math.sin(t),3)) + cx
+        const y = -130*(Math.cos(t)-Math.cos(2*t)/2-Math.cos(3*t)/6-Math.cos(4*t)/24)+cy
+        const span = document.createElement('span')
+        span.className = 'love-text'
+        span.innerText = loveWords[Math.floor(Math.random()*loveWords.length)]
+        span.style.left = x+'px'
+        span.style.top = y+'px'
+        document.body.appendChild(span)
+        setTimeout(()=>span.style.opacity=1,100)
+    }
+}
+</script>
+</body>
+</html>
